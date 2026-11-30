@@ -16,14 +16,43 @@ public sealed record Configuration(Modele Modele, string Couleur, IReadOnlyList<
     decimal PrixHt, decimal PrixTtc);
 
 // Partie B.1 : le builder qui produit une Configuration validée et chiffrée
-#pragma warning disable CS9113 // retirer cette ligne quand le paramètre est utilisé
 public class ConfigurationBuilder(IParametresVente parametres) : IConfigurateur<Configuration>
-#pragma warning restore CS9113
 {
-    public void PourModele(Modele modele) => throw new NotImplementedException();
-    public void EnCouleur(string couleur) => throw new NotImplementedException();
-    public void AvecOption(Option option) => throw new NotImplementedException();
-    public Configuration Resultat() => throw new NotImplementedException();
+    private Modele? modeleChoisi;
+    private string couleurChoisie = "blanc";
+    private readonly List<Option> options = new();
+
+    public void PourModele(Modele modele) => modeleChoisi = modele;
+    public void EnCouleur(string couleur) => couleurChoisie = couleur;
+
+    public void AvecOption(Option option)
+    {
+        if (!options.Any(choix => choix.Code == option.Code))
+        {
+            options.Add(option);
+        }
+    }
+
+    public Configuration Resultat()
+    {
+        if (modeleChoisi == null)
+        {
+            throw new InvalidOperationException("Choisissez un modèle.");
+        }
+
+        decimal prixHt = modeleChoisi.PrixHt;
+        foreach (Option option in options)
+        {
+            if (option.ReserveeA != null && option.ReserveeA != modeleChoisi.Type)
+            {
+                throw new InvalidOperationException($"{option.Libelle} est incompatible avec ce modèle.");
+            }
+            prixHt += option.PrixHt;
+        }
+
+        decimal prixTtc = Math.Round(prixHt * (1 + parametres.TauxTva), 2);
+        return new Configuration(modeleChoisi, couleurChoisie, options.ToList().AsReadOnly(), prixHt, prixTtc);
+    }
 }
 
 // Partie B.3 : un second builder, autre représentation des mêmes étapes

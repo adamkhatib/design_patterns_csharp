@@ -58,10 +58,35 @@ public class ConfigurationBuilder(IParametresVente parametres) : IConfigurateur<
 // Partie B.3 : un second builder, autre représentation des mêmes étapes
 public class FicheTexteBuilder : IConfigurateur<string>
 {
-    public void PourModele(Modele modele) => throw new NotImplementedException();
-    public void EnCouleur(string couleur) => throw new NotImplementedException();
-    public void AvecOption(Option option) => throw new NotImplementedException();
-    public string Resultat() => throw new NotImplementedException();
+    private Modele? modeleChoisi;
+    private string couleurChoisie = "blanc";
+    private readonly List<Option> options = new();
+
+    public void PourModele(Modele modele) => modeleChoisi = modele;
+    public void EnCouleur(string couleur) => couleurChoisie = couleur;
+
+    public void AvecOption(Option option)
+    {
+        if (!options.Any(choix => choix.Code == option.Code))
+        {
+            options.Add(option);
+        }
+    }
+
+    public string Resultat()
+    {
+        if (modeleChoisi == null)
+        {
+            throw new InvalidOperationException("Choisissez un modèle.");
+        }
+
+        string fiche = $"{modeleChoisi.Nom} · {couleurChoisie}";
+        foreach (Option option in options)
+        {
+            fiche += $"\n+ {option.Libelle}";
+        }
+        return fiche;
+    }
 }
 
 // Partie B.2 : le directeur

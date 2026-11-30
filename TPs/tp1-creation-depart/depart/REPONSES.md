@@ -38,14 +38,14 @@ classDiagram
 
 | Participant | Classe(s) |
 |---|---|
-| Builder | |
-| ConcreteBuilder | |
-| Director | |
-| Product | |
+| Builder | "IConfigurateur\<TResultat>" |
+| ConcreteBuilder | "ConfigurationBuilder", "FicheTexteBuilder" |
+| Director | "Packs" |
+| Product | "Configuration" et "string" |
 
-5.
+5. rien à changer dans "Packs". pour avoir la fiche, je lui passe "FicheTexteBuilder".
 
-6.
+6. "ConfigurationBuilder" refuse l"attelage parce que le zip est un scooter. "Packs" sert juste à choisir les options du pack.
 
 ## Partie C · Singleton
 

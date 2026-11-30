@@ -3,10 +3,11 @@ namespace AutoNova.Creation.Parametres;
 // Partie C.1 : à transformer en Singleton
 public sealed class ParametresVenteGlobaux : IParametresVente
 {
-    private static ParametresVenteGlobaux? _instance;
+    private static readonly Lazy<ParametresVenteGlobaux> _instance =
+        new(() => new ParametresVenteGlobaux());
     private static int _nombreInstancesCreees;
 
-    public static ParametresVenteGlobaux Instance => _instance ??= new ParametresVenteGlobaux();
+    public static ParametresVenteGlobaux Instance => _instance.Value;
 
     /// <summary>Compteur de diagnostic, utilisé par les tests. Ne pas modifier.</summary>
     public static int NombreInstancesCreees => _nombreInstancesCreees;

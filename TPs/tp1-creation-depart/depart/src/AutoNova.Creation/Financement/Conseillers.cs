@@ -32,5 +32,5 @@ public class ConseillerSociete(IParametresVente parametres) : Conseiller
 // Partie A.3
 public class ConseillerLoa : Conseiller
 {
-    protected override IFinancement CreerFinancement() => throw new NotImplementedException();
+    protected override IFinancement CreerFinancement() => new LocationAvecOptionAchat();
 }

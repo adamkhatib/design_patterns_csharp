@@ -59,4 +59,4 @@ au premier essai, les 8 threads ont créé 8 objets. chacun a vu "null" avant qu
 
 ## Bonus · Abstract Factory
 
-9.
+9. pour la belgique, il faut trois classes (marché, paramètres et affichage du prix). pour la livraison, il faut ajouter une méthode à "IMarche" et écrire le calcul de chaque pays.

@@ -12,6 +12,10 @@ public static class Composition
     public static IServiceCollection AjouterAutoNova(this IServiceCollection services)
     {
         // TODO : enregistrer IParametresVente, ConfigurationBuilder, Packs et ConseillerSociete
+        services.AddSingleton<IParametresVente, ParametresVente>();
+        services.AddTransient<ConfigurationBuilder>();
+        services.AddSingleton<Packs>();
+        services.AddTransient<ConseillerSociete>();
         return services;
     }
 }

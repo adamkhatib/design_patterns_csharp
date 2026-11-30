@@ -53,9 +53,9 @@ Version naïve : nombre d'instances créées, et explication :
 
 au premier essai, les 8 threads ont créé 8 objets. chacun a vu "null" avant que le premier ait fini et a créé son objet. avec "Lazy\<T>", les 8 utilisent le même.
 
-7.
+7. si on partage le builder, le deuxième client risque de récupérer le gps du premier. on peut partager "Packs" car il ne garde aucune option.
 
-8.
+8. avec la tva fixée à 20 %, le test à 10 % est impossible. dans asp.net core, je préfère passer les paramètres au constructeur pour pouvoir choisir le taux dans le test.
 
 ## Bonus · Abstract Factory
 

@@ -51,6 +51,8 @@ classDiagram
 
 Version naïve : nombre d'instances créées, et explication :
 
+au premier essai, les 8 threads ont créé 8 objets. chacun a vu "null" avant que le premier ait fini et a créé son objet.
+
 7.
 
 8.

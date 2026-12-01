@@ -1,25 +1,29 @@
 namespace AutoNova.Structure.Options;
 
 // Partie B.1 : le décorateur abstrait. Il EST un IVehicule ; à vous de faire qu'il en CONTIENNE un.
-#pragma warning disable CS9113 // retirer cette ligne quand le paramètre est utilisé
 public abstract class Option(IVehicule vehicule) : IVehicule
-#pragma warning restore CS9113
 {
-    public virtual string Description => throw new NotImplementedException();
-    public virtual decimal PrixHt => throw new NotImplementedException();
+    public virtual string Description => vehicule.Description;
+    public virtual decimal PrixHt => vehicule.PrixHt;
 }
 
 // Partie B.2 : les décorateurs concrets
 public class Gps(IVehicule vehicule) : Option(vehicule)
 {
+    public override string Description => base.Description + " + GPS";
+    public override decimal PrixHt => base.PrixHt + 450m;
 }
 
 public class ToitOuvrant(IVehicule vehicule) : Option(vehicule)
 {
+    public override string Description => base.Description + " + toit ouvrant";
+    public override decimal PrixHt => base.PrixHt + 900m;
 }
 
 public class Attelage(IVehicule vehicule) : Option(vehicule)
 {
+    public override string Description => base.Description + " + attelage";
+    public override decimal PrixHt => base.PrixHt + 650m;
 }
 
 // Partie B.3

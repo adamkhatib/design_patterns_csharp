@@ -29,11 +29,11 @@ classDiagram
 
 ## Partie B · Decorator
 
-4.
+4. avec ou sans chacune des 4 options, ça donne 16 combinaisons par modèle, donc 48 pour les 3 modèles. ici, il suffit de 4 classes pour les options et de leur classe de base.
 
-5.
+5. si on met la garantie après le gps, on paie aussi 5 % sur les 450 € du gps, soit 22,50 € de plus. pour couvrir toutes les options, le site doit envoyer le code "GAR5" en dernier.
 
-6.
+6. dans "Options.cs", il faut ajouter une classe "Jantes" qui ajoute 1 200 € et le texte " + jantes 19 pouces". dans "Configurateur.cs", il faut relier son code à cette classe.
 
 ## Partie C · Composite
 

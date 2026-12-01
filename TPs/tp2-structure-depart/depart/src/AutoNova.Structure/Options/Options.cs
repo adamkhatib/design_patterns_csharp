@@ -29,4 +29,6 @@ public class Attelage(IVehicule vehicule) : Option(vehicule)
 // Partie B.3
 public class ExtensionGarantie(IVehicule vehicule) : Option(vehicule)
 {
+    public override string Description => base.Description + " + garantie 5 ans";
+    public override decimal PrixHt => Math.Round(base.PrixHt * 1.05m, 2);
 }

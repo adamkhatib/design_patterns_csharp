@@ -1,6 +1,6 @@
 # TP 2 · Réponses
 
-Binôme :
+Binôme : adam khatib
 
 ## Partie A · Adapter
 
@@ -9,18 +9,23 @@ Binôme :
 ```mermaid
 classDiagram
   %% à compléter
+  Caisse --> IServicePaiement : utilise
+  IServicePaiement <|.. AdaptateurPayFlux
+  IServicePaiement <|.. AdaptateurStripo
+  AdaptateurPayFlux --> PayFluxClient
+  AdaptateurStripo --> StripoGateway
 ```
 
 | Participant | Classe(s) |
 |---|---|
-| Target | |
-| Client | |
-| Adaptee | |
-| Adapter | |
+| Target | "IServicePaiement" |
+| Client | "Caisse" |
+| Adaptee | "PayFluxClient" et "StripoGateway" |
+| Adapter | "AdaptateurPayFlux" et "AdaptateurStripo" |
 
-2.
+2. en cas de panne, la caisse reçoit le résultat "Indisponible". elle peut afficher le message sans avoir à connaître les erreurs de payflux.
 
-3.
+3. un "double" ne représente pas exactement tous les prix, par exemple 0,10 €. je garde le "decimal" pour les calculs et je convertis juste avant de passer le montant à stripo.
 
 ## Partie B · Decorator
 

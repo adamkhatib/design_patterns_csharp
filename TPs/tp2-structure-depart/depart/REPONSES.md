@@ -37,11 +37,11 @@ classDiagram
 
 ## Partie C · Composite
 
-7.
+7. un lot demande à ses enfants leur prix, leur nombre de véhicules et leurs lignes. un sous-lot fait pareil. si un lot contenait son parent, le calcul tournerait en boucle.
 
-8.
+8. on peut ajouter un véhicule dans un lot, jamais dans un autre véhicule. pour appeler "Ajouter", le client doit donc avoir une variable de type "Lot".
 
-9.
+9. le composite utilise le décorateur. par exemple, "VehiculeVendu" peut contenir une volt avec son gps. le lot récupère directement le prix avec le gps.
 
 ## Bonus · Proxy
 

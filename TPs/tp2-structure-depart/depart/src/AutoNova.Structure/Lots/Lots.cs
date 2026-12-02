@@ -9,6 +9,7 @@ public interface IElementVendable
     decimal PrixHt { get; }
     int NombreVehicules { get; }
     IEnumerable<string> Lignes(int niveau = 0);
+    bool Contient(IElementVendable element) => ReferenceEquals(this, element);
 }
 
 // Partie C.1 : la feuille
@@ -35,8 +36,24 @@ public class Lot(string nom) : IElementVendable
 
     public Lot Ajouter(IElementVendable element)
     {
+        if (element.Contient(this))
+            throw new InvalidOperationException("Un lot ne peut pas se contenir lui-même.");
+
         _elements.Add(element);
         return this;
+    }
+
+    public bool Contient(IElementVendable element)
+    {
+        if (ReferenceEquals(this, element))
+            return true;
+
+        foreach (var enfant in _elements)
+        {
+            if (enfant.Contient(element))
+                return true;
+        }
+        return false;
     }
 
     public Lot Ajouter(IVehicule vehicule) => Ajouter(new VehiculeVendu(vehicule));

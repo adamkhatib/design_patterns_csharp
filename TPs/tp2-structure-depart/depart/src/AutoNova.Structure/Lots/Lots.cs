@@ -46,5 +46,14 @@ public class Lot(string nom) : IElementVendable
     public int NombreVehicules => _elements.Sum(element => element.NombreVehicules);
 
     // Partie C.3
-    public IEnumerable<string> Lignes(int niveau = 0) => throw new NotImplementedException();
+    public IEnumerable<string> Lignes(int niveau = 0)
+    {
+        string retrait = new string(' ', niveau * 2);
+        yield return $"{retrait}{Nom} ({NombreVehicules} véhicules) : {PrixHt:0.##} €";
+        foreach (var element in _elements)
+        {
+            foreach (string ligne in element.Lignes(niveau + 1))
+                yield return ligne;
+        }
+    }
 }

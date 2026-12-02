@@ -45,4 +45,4 @@ classDiagram
 
 ## Bonus · Proxy
 
-10.
+10. le test avance son horloge de 59 minutes, puis de 1 minute. avec "DateTime.Now", il faudrait attendre une vraie heure ou changer la façon de lire le temps.

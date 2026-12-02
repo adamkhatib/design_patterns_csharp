@@ -24,11 +24,20 @@ public class ServiceTarifsConstructeur : IServiceTarifs
 }
 
 // Bonus : le proxy cache
-#pragma warning disable CS9113 // retirer cette ligne quand le paramètre est utilisé
 public class ProxyTarifsEnCache(IServiceTarifs reel, TimeProvider horloge) : IServiceTarifs
-#pragma warning restore CS9113
 {
     public static readonly TimeSpan Validite = TimeSpan.FromHours(1);
+    private readonly Dictionary<string, (decimal Prix, DateTimeOffset Expiration)> cache = new();
 
-    public decimal PrixDuJour(string modele) => throw new NotImplementedException();
+    public decimal PrixDuJour(string modele)
+    {
+        if (cache.TryGetValue(modele, out var tarif) && horloge.GetUtcNow() < tarif.Expiration)
+        {
+            return tarif.Prix;
+        }
+
+        decimal prix = reel.PrixDuJour(modele);
+        cache[modele] = (prix, horloge.GetUtcNow() + Validite);
+        return prix;
+    }
 }
